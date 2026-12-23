@@ -53,7 +53,19 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n <= this.degree) {this.coefficients[n] = c;}
+		
+		// otherwise - create new coefficients: first part is the old coefficients,
+		// new part contains new coefficient.
+		else {double[] new_coefficients = new double[n];
+			for (int i = 0; i < this.degree; i++) {
+				new_coefficients[i] = this.coefficients[i];
+			}
+			new_coefficients[n] = c;
+			// update our constants:
+			this.degree = n;
+			this.coefficients = new_coefficients;
+		}
 	}
 
 	/*
