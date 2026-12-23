@@ -23,8 +23,12 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		this.degree = coefficients.length;
-		this.coefficients = coefficients;
+		int temp_degree = 0;
+		for (int i = 0; i < coefficients.length; i++) {
+			if (coefficients[i] != 0) {temp_degree = i;}
+		}
+		this.degree = temp_degree;
+		this.coefficients = coefficients.clone();
 	}
 
 	/*
