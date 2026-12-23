@@ -61,7 +61,7 @@ public class Polynomial {
 		
 		// otherwise - create new coefficients: first part is the old coefficients,
 		// new part contains new coefficient.
-		else {double[] new_coefficients = new double[n];
+		else {double[] new_coefficients = new double[n+1];
 			for (int i = 0; i < this.degree; i++) {
 				new_coefficients[i] = this.coefficients[i];
 			}
