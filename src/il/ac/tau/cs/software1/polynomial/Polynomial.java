@@ -8,6 +8,18 @@ public class Polynomial {
 	int degree;
 
 	/*
+	* calculates the degree based on the coefficients 
+	* (highest index that isn't 0)
+	*/
+	private int calc_degree(double[] coefficients) {
+		int temp_degree = 0;
+		for (int i = 0; i < coefficients.length; i++) {
+			if (coefficients[i] != 0) {temp_degree = i;}
+		}
+		return temp_degree;
+	}
+
+	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
@@ -23,12 +35,8 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		int temp_degree = 0;
-		for (int i = 0; i < coefficients.length; i++) {
-			if (coefficients[i] != 0) {temp_degree = i;}
-		}
-		this.degree = temp_degree;
 		this.coefficients = coefficients.clone();
+		this.degree = calc_degree(coefficients);
 	}
 
 	/*
@@ -68,12 +76,7 @@ public class Polynomial {
 			new_coefficients[n] = c;
 			// update our constants:
 			this.coefficients = new_coefficients;
-
-			int temp_degree = 0;
-			for (int i = 0; i < coefficients.length; i++) {
-				if (coefficients[i] != 0) {temp_degree = i;}
-			}
-			this.degree = temp_degree;
+			this.degree = calc_degree(coefficients);
 		}
 	}
 
