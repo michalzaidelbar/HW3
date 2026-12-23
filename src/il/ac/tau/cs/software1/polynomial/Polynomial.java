@@ -67,8 +67,13 @@ public class Polynomial {
 			}
 			new_coefficients[n] = c;
 			// update our constants:
-			this.degree = n;
 			this.coefficients = new_coefficients;
+
+			int temp_degree = 0;
+			for (int i = 0; i < coefficients.length; i++) {
+				if (coefficients[i] != 0) {temp_degree = i;}
+			}
+			this.degree = temp_degree;
 		}
 	}
 
