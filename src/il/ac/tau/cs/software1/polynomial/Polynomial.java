@@ -119,8 +119,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double value = 0.0;
+		for (int i = 0; i <= this.degree; i++) {
+				value += this.coefficients[i] * Math.pow(x, i);
+			}
+		return value;
 	}
 
 	/*
@@ -143,5 +146,14 @@ public class Polynomial {
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
 		return false;
+	}
+
+	public static void main() {
+		Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0}); // 1 + 2x + 3x^2
+
+		System.out.println(p.computePolynomial(3));
+		System.out.println(p.computePolynomial(0));
+		System.out.println(p.computePolynomial(-1));
+		System.out.println(p.computePolynomial(0.5));
 	}
 }
