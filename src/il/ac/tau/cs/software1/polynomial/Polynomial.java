@@ -148,16 +148,15 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		Polynomial first_derivative = this.getFirstDerivation();
+		double first_val = first_derivative.computePolynomial(x);
+		if (first_val == 0.0) {
+			Polynomial second_derivative = first_derivative.getFirstDerivation();
+			double sec_val = second_derivative.computePolynomial(x);
+			if (sec_val != 0.0) {
+				return true;
+			}
+		}
 		return false;
-	}
-
-	public static void main() {
-		Polynomial p = new Polynomial(new double[]{1.0, 2.0, 3.0}); // 1 + 2x + 3x^2
-
-		System.out.println(p.computePolynomial(3));
-		System.out.println(p.computePolynomial(0));
-		System.out.println(p.computePolynomial(-1));
-		System.out.println(p.computePolynomial(0.5));
 	}
 }
