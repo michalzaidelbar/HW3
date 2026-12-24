@@ -54,6 +54,7 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
+		if (this.degree == 0) {return 0;}
 		if (n <= this.degree) {return this.coefficients[n];}
 		else {return 0;}
 	}
