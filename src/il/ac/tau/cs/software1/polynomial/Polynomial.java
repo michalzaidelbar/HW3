@@ -89,8 +89,17 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int max_deg = Integer.max(polynomial.degree, this.degree);
+		double[] new_coefficients = new double[max_deg];
+		for (int i = 0; i <= max_deg; i++) {
+			if (i <= this.degree) {
+				new_coefficients[i] += this.coefficients[i];
+			}
+			if (i <= polynomial.degree) {
+				new_coefficients[i] += polynomial.coefficients[i];
+			}
+		}
+		return new Polynomial(new_coefficients);
 	}
 
 	/*
@@ -99,8 +108,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] new_coefficients = new double[this.degree]; 
+		for (int i = 0; i <= this.degree; i++) {
+				new_coefficients[i] = this.coefficients[i] * a;
+			}
+		return new Polynomial(new_coefficients);
 	}
 
 	/*
