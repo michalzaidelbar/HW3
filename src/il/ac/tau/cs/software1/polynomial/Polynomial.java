@@ -65,7 +65,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		if (n <= this.degree) {this.coefficients[n] = c;}
+		if (n <= this.degree) {
+			this.coefficients[n] = c;
+			this.degree = calc_degree(coefficients);
+		}
 		
 		// otherwise - create new coefficients: first part is the old coefficients,
 		// new part contains new coefficient.
