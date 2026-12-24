@@ -90,7 +90,7 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int max_deg = Integer.max(polynomial.degree, this.degree);
-		double[] new_coefficients = new double[max_deg];
+		double[] new_coefficients = new double[max_deg + 1];
 		for (int i = 0; i <= max_deg; i++) {
 			if (i <= this.degree) {
 				new_coefficients[i] += this.coefficients[i];
@@ -108,7 +108,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		double[] new_coefficients = new double[this.degree]; 
+		double[] new_coefficients = new double[this.degree+1]; 
 		for (int i = 0; i <= this.degree; i++) {
 				new_coefficients[i] = this.coefficients[i] * a;
 			}
