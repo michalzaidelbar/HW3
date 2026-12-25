@@ -13,7 +13,12 @@ public class CollectionsExercise {
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		Set<Character> distinctKeys = new HashSet<Character> ();
-		mapsList.forEach ( map -> distinctKeys.addAll ( map.keySet ( ) ) );
+		for (Map<Character, Set<String>> map: mapsList) {
+			for (Character key: map.keySet()) {
+				distinctKeys.add(key);
+			}
+		}
+		Map<Character, Map<String, Integer>> match_counts;
 		return null;
 	}
 
